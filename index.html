@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora IVA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 3v4h8V6H8Zm0 7v2h2v-2H8Zm4 0v2h2v-2h-2Zm4 0v5h2v-5h-2Zm-8 4v2h2v-2H8Zm4 0v2h2v-2h-2Z" />
+            </svg>
+          </span>
+          <div>
+            <h1>Calculadora IVA</h1>
+            <p>Precio base, impuesto y herramientas de producto</p>
+          </div>
+        </div>
+
+        <button class="button button-secondary" id="settingsButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19.4 13.5c.1-.5.1-1 .1-1.5s0-1-.1-1.5l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7 7 0 0 0 7 6.5l-2.4-1-2 3.5 2 1.5c-.1.5-.1 1-.1 1.5s0 1 .1 1.5l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7 7 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" />
+          </svg>
+          <span>Configuración</span>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="panel calculator-panel" id="calculatorView" aria-labelledby="calculatorTitle">
+          <header class="calculator-header">
+            <div>
+              <span class="section-kicker">Calculadora de IVA</span>
+              <h2 id="calculatorTitle">Precio sin IVA y valor del IVA</h2>
+              <p>Ingresa el precio total del producto con IVA incluido.</p>
+            </div>
+            <div class="calculator-badges" aria-label="Configuración actual de la calculadora">
+              <span>IVA <strong id="calculatorRateBadge">19%</strong></span>
+              <span><strong id="calculatorDecimalsBadge">2</strong> decimales</span>
+            </div>
+          </header>
+
+          <div class="calculator-grid">
+            <form class="calculator-form" id="vatCalculatorForm" novalidate>
+              <label class="calculator-input">
+                <span>Valor con IVA</span>
+                <div class="money-input">
+                  <span aria-hidden="true">$</span>
+                  <input
+                    id="grossAmountInput"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="0,00"
+                    aria-describedby="calculatorError"
+                  />
+                </div>
+              </label>
+
+              <div class="calculator-actions">
+                <button class="button button-primary" id="generateCalculatorButton" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 5v14l11-7L8 5Z" />
+                  </svg>
+                  <span>Generar</span>
+                </button>
+                <button class="button button-secondary" id="refreshCalculatorButton" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 5a7 7 0 1 1-6.3 4H3l3.6-4.2L10.2 9H7.9A5 5 0 1 0 12 7V5Z" />
+                  </svg>
+                  <span>Refrescar</span>
+                </button>
+              </div>
+
+              <p class="calculator-error" id="calculatorError" role="alert"></p>
+            </form>
+
+            <div class="calculator-results" id="calculatorResults" aria-live="polite">
+              <article class="calculator-result">
+                <div>
+                  <span>Valor ingresado</span>
+                  <strong id="grossAmountOutput">--</strong>
+                </div>
+                <button class="icon-button" type="button" aria-label="Copiar valor ingresado" data-copy-calculator="gross" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 7h10v13H8V7Zm-3-3h10v2H7v11H5V4Z" />
+                  </svg>
+                </button>
+              </article>
+              <article class="calculator-result">
+                <div>
+                  <span>Valor sin IVA</span>
+                  <strong id="netAmountOutput">--</strong>
+                </div>
+                <button class="icon-button" type="button" aria-label="Copiar valor sin IVA" data-copy-calculator="net" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 7h10v13H8V7Zm-3-3h10v2H7v11H5V4Z" />
+                  </svg>
+                </button>
+              </article>
+              <article class="calculator-result">
+                <div>
+                  <span>Valor del IVA</span>
+                  <strong id="vatAmountOutput">--</strong>
+                </div>
+                <button class="icon-button" type="button" aria-label="Copiar valor del IVA" data-copy-calculator="vat" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 7h10v13H8V7Zm-3-3h10v2H7v11H5V4Z" />
+                  </svg>
+                </button>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel upload-panel" id="uploadView">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Cargar imágenes">
+            <input id="fileInput" type="file" multiple accept="image/jpeg,image/jpg,image/png,image/webp" />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3 7 8h3v6h4V8h3l-5-5ZM5 16v3h14v-3h2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3h2Z" />
+              </svg>
+            </div>
+            <div class="dropzone-copy">
+              <h2>Arrastra imágenes aquí</h2>
+              <p>JPG, JPEG, PNG o WEBP</p>
+            </div>
+            <button class="button button-primary" id="pickFilesButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2H4V6Zm0 6h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6Z" />
+              </svg>
+              <span>Seleccionar</span>
+            </button>
+          </div>
+
+          <div class="batch-toolbar">
+            <div>
+              <strong id="fileCount">0 imágenes</strong>
+              <span id="settingsSummary">Salida 1080 x 1080 px</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button button-ghost" id="clearQueueButton" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M7 4h10l1 2h4v2H2V6h4l1-2Zm-1 6h12l-.8 10H6.8L6 10Z" />
+                </svg>
+                <span>Limpiar</span>
+              </button>
+              <button class="button button-primary" id="runButton" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 5v14l11-7L8 5Z" />
+                </svg>
+                <span>Ejecutar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="file-list" id="fileList" aria-live="polite"></div>
+        </section>
+
+        <section class="panel progress-panel hidden" id="progressView" aria-live="polite">
+          <div class="progress-ring" aria-hidden="true"></div>
+          <h2>Procesando imágenes</h2>
+          <p id="progressLabel">Preparando lote</p>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+          <strong id="progressCount">0 / 0</strong>
+        </section>
+
+        <section class="panel results-panel hidden" id="resultsView">
+          <header class="results-header">
+            <div>
+              <h2>Imágenes listas</h2>
+              <p id="resultSummary">0 imágenes procesadas</p>
+            </div>
+            <div class="results-actions">
+              <button class="button button-primary" id="downloadAllButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M11 4h2v8h3l-4 4-4-4h3V4ZM5 18h14v2H5v-2Z" />
+                </svg>
+                <span>Descargar</span>
+              </button>
+              <button class="button button-secondary" id="resumeButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 5a7 7 0 1 1-6.3 4H3l3.6-4.2L10.2 9H7.9A5 5 0 1 0 12 7V5Z" />
+                </svg>
+                <span>Reanudar</span>
+              </button>
+            </div>
+          </header>
+          <div class="gallery" id="gallery"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="settings-scrim hidden" id="settingsScrim"></div>
+    <aside class="settings-panel hidden" id="settingsPanel" aria-hidden="true" aria-label="Configuración">
+      <header class="settings-header">
+        <div>
+          <h2>Configuración</h2>
+          <p>Preferencias de cálculo y exportación</p>
+        </div>
+        <button class="icon-button" id="closeSettingsButton" type="button" aria-label="Cerrar configuración">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-group">
+          <h3>Calculadora IVA</h3>
+          <div class="custom-size">
+            <label>
+              <span>Tasa IVA (%)</span>
+              <input id="vatRateInput" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+            </label>
+            <label>
+              <span>Decimales</span>
+              <input id="decimalPlacesInput" type="number" min="0" max="6" step="1" inputmode="numeric" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <h3>Tamaño de exportación</h3>
+          <div class="preset-grid" id="sizePresets">
+            <button class="preset-button" type="button" data-size="800x800">800 x 800 px</button>
+            <button class="preset-button" type="button" data-size="1080x1080">1080 x 1080 px</button>
+            <button class="preset-button" type="button" data-size="1200x1200">1200 x 1200 px</button>
+          </div>
+          <div class="custom-size">
+            <label>
+              <span>Ancho</span>
+              <input id="customWidth" type="number" min="256" max="4096" step="1" inputmode="numeric" />
+            </label>
+            <label>
+              <span>Alto</span>
+              <input id="customHeight" type="number" min="256" max="4096" step="1" inputmode="numeric" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <div class="setting-row">
+            <div>
+              <h3>Eliminar logos</h3>
+              <p>Textos externos e impurezas</p>
+            </div>
+            <label class="switch">
+              <input id="cleanupToggle" type="checkbox" />
+              <span></span>
+              <strong id="cleanupToggleLabel">Desactivado</strong>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <div class="setting-row">
+            <div>
+              <h3>Logo</h3>
+              <p>PNG transparente</p>
+            </div>
+            <label class="switch">
+              <input id="logoToggle" type="checkbox" />
+              <span></span>
+              <strong id="logoToggleLabel">Desactivado</strong>
+            </label>
+          </div>
+
+          <div class="logo-tools" id="logoTools">
+            <label class="logo-upload">
+              <input id="logoInput" type="file" accept="image/png" />
+              <span class="logo-preview" id="logoPreview">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v8h10V8H7Zm2 2h6v4H9v-4Z" />
+                </svg>
+              </span>
+              <span id="logoName">Cargar PNG</span>
+            </label>
+            <button class="button button-ghost compact" id="removeLogoButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 4h10l1 2h4v2H2V6h4l1-2Zm-1 6h12l-.8 10H6.8L6 10Z" />
+              </svg>
+              <span>Quitar</span>
+            </button>
+
+            <div class="position-grid" id="logoPositions" aria-label="Ubicación del logo">
+              <button type="button" class="position-button" data-position="top-left">Superior izquierda</button>
+              <button type="button" class="position-button" data-position="top-right">Superior derecha</button>
+              <button type="button" class="position-button" data-position="bottom-left">Inferior izquierda</button>
+              <button type="button" class="position-button" data-position="bottom-right">Inferior derecha</button>
+              <button type="button" class="position-button wide" data-position="center">Centro detrás del producto</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="lightbox hidden" id="lightbox" aria-hidden="true">
+      <button class="icon-button lightbox-minimize" id="closeLightboxButton" type="button" aria-label="Minimizar vista ampliada">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 3h2v8H3V9h4.6L3.3 4.7l1.4-1.4L9 7.6V3Zm6 0h-2v8h8V9h-4.6l4.3-4.3-1.4-1.4L15 7.6V3ZM3 15v-2h8v8H9v-4.6l-4.3 4.3-1.4-1.4L7.6 15H3Zm18 0v-2h-8v8h2v-4.6l4.3 4.3 1.4-1.4-4.3-4.3H21Z" />
+        </svg>
+      </button>
+      <img id="lightboxImage" alt="Vista ampliada" />
+    </div>
+
+    <div class="editor-modal hidden" id="editorModal" aria-hidden="true">
+      <section class="editor-dialog" aria-label="Editor de imagen">
+        <header class="editor-header">
+          <div>
+            <h2>Editar imagen</h2>
+            <p id="editorFileName"></p>
+          </div>
+          <button class="icon-button" id="closeEditorButton" type="button" aria-label="Cerrar editor">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="editor-tools">
+          <label class="editor-range">
+            <span>Pincel</span>
+            <input id="brushSize" type="range" min="8" max="96" step="1" value="32" />
+          </label>
+          <button class="button button-secondary compact" id="clearSelectionButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z" />
+            </svg>
+            <span>Limpiar selección</span>
+          </button>
+          <button class="button button-primary compact" id="eraseSelectionButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 4h10l1 2h4v2H2V6h4l1-2Zm-1 6h12l-.8 10H6.8L6 10Z" />
+            </svg>
+            <span>Eliminar selección</span>
+          </button>
+          <button class="button button-secondary compact" id="removeBackgroundButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm11.5.3 1.6 1.6 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3-2.3-2.3 1.4-1.4Z" />
+            </svg>
+            <span>Eliminar fondo</span>
+          </button>
+          <button class="button button-secondary compact hidden" id="addWhiteBackgroundButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h16v16H4V4Zm2 2v12h12V6H6Z" />
+            </svg>
+            <span>Adicionar fondo blanco</span>
+          </button>
+        </div>
+
+        <div class="editor-stage-wrap">
+          <div class="editor-stage">
+            <canvas id="editorImageCanvas" class="editor-image-canvas"></canvas>
+            <canvas id="editorMaskCanvas" class="editor-mask-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="confirm-scrim hidden" id="confirmScrim" aria-hidden="true">
+      <section class="confirm-box" aria-label="Confirmar eliminación">
+        <h2>Eliminar selección</h2>
+        <p>Esta acción actualizará la imagen del lote.</p>
+        <div class="confirm-actions">
+          <button class="button button-secondary" id="cancelEraseButton" type="button">Cancelar</button>
+          <button class="button button-primary" id="confirmEraseButton" type="button">Eliminar</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
